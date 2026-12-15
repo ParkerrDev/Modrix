@@ -1,36 +1,30 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-<h1 align="center">
-  <img alt="Modrix logo" src="branding/dist/modrix-wordmark-transparent.svg" />
-   <br>
-  MOD MANAGER
-</h1>
+# Modrix
 
-<img width="2502" height="1481" alt="image" src="https://github.com/user-attachments/assets/1b86a463-84be-45f3-966d-677f7f5fc6ea" />
+Switch mods, check conflicts, and deploy a profile on Linux, Windows or macOS. In this demo, I replace Blue skies with Golden hour and keep Trail map enabled. Modrix deploys two files to a test folder.
 
-Modrix is a fast, native mod manager for Linux, Windows, and macOS - an open-source replacement for [Vortex](https://www.nexusmods.com/about/vortex/) with a GUI, a TUI, and a CLI over one shared engine. Downloads come from your own browser through a zero-config extension, so there is no site API and no API key. Any game is supported through community plugins, and Steam plus Proton are first-class. The deploy engine never edits your game folder in place: it hardlinks mod files in, backs up anything it overwrites, journals every step for crash recovery, and reverses cleanly on undeploy. It will not silently clobber a file you changed by hand.
+![Modrix switches two local mods and reports two files deployed](docs/demo.webp)
+
+[Download the Windows installer](https://github.com/ParkerrDev/Modrix/releases/latest) · [Full screenshot](https://github.com/user-attachments/assets/1b86a463-84be-45f3-966d-677f7f5fc6ea)
+
+Modrix is an open source alternative to [Vortex](https://www.nexusmods.com/about/vortex/). The desktop app, terminal interface and CLI share one deployment engine. It backs up originals and checks for manual changes when you remove a mod. The browser extension hands downloads to Modrix without a Nexus API key.
+
+To build the desktop app and CLI from source, use Cargo.
 
 ```bash
-# Windows: download and run the installer (per-user, no admin, auto-updating)
-https://github.com/ParkerrDev/Modrix/releases/latest
-
-# Any platform: build and install from source
 cargo install --git https://github.com/ParkerrDev/Modrix --locked modrix-gui modrix-cli
 ```
 
-> Cross-platform (Linux, Windows, macOS). GPL-2.0-only, zero telemetry, no Nexus API key.
+> Modrix uses the GPL-2.0-only license and sends no telemetry.
 > 86 games ship built-in (ported from Vortex) - Bethesda/Gamebryo, Unity (BepInEx/UMM), and many more. Further games install from the community registry.
 > Windows builds update themselves through GitHub Releases.
-
----
 
 <details>
 <summary><b>How it works</b></summary>
 
-<br>
-
 Modrix is one engine (`modrix-core`) with three thin frontends (GUI, TUI, CLI) over it. Every frontend embeds the same hand-off service, so a browser download works whichever one you have open. The parts that matter:
 
-### Browser hand-off, not a site API
+### Browser hand-off
 
 Modrix never talks to the Nexus API and never asks for a key. Instead, a small browser extension intercepts the download you click and hands the URL plus your session cookies to the local engine over a loopback HTTP listener. The engine downloads the file itself, segmented and resumable, and stages it into your library.
 
@@ -68,12 +62,8 @@ Modrix has no game-specific logic baked into the engine. A game is a declarative
 
 </details>
 
----
-
 <details>
 <summary><b>Installation</b></summary>
-
-<br>
 
 ### Windows installer (recommended on Windows)
 
@@ -132,12 +122,8 @@ rm -rf ~/.cache/modrix              # artwork + download staging
 
 </details>
 
----
-
 <details>
 <summary><b>Quick start</b></summary>
-
-<br>
 
 1. Launch `modrix-gui`. On **Games**, register your game. If it is installed through Steam, Modrix usually detects it and offers it under **Found on this computer** with a one-click **Add**; otherwise point it at the install directory.
 2. Load the `extension/` folder unpacked in your browser (see Installation). No token needed.
@@ -148,12 +134,8 @@ The GUI embeds the same service as `modrix serve`, so hand-offs work whichever i
 
 </details>
 
----
-
 <details>
 <summary><b>CLI reference</b></summary>
-
-<br>
 
 The binary is `modrix`. Everything the GUI can do is scriptable, and `--json` wraps any command in a stable machine envelope for agents and scripts.
 
@@ -211,12 +193,8 @@ The binary is `modrix`. Everything the GUI can do is scriptable, and `--json` wr
 
 </details>
 
----
-
 <details>
 <summary><b>Games and plugins</b></summary>
-
-<br>
 
 ### Built-in
 
@@ -253,12 +231,8 @@ Add your own definitions at `<config>/games/<id>/game.toml`. When logic is requi
 
 </details>
 
----
-
 <details>
 <summary><b>Configuration and data locations</b></summary>
-
-<br>
 
 Modrix follows the platform's standard directories (via the `directories` crate). Run `modrix paths` to print the exact locations.
 
@@ -276,12 +250,8 @@ On Windows these map to `%LOCALAPPDATA%` and `%APPDATA%`; on macOS to `~/Library
 
 </details>
 
----
-
 <details>
 <summary><b>Architecture</b></summary>
-
-<br>
 
 Modrix is a Cargo workspace. `modrix-core` depends on no UI, site-specific, or protocol crate; the frontends are thin and only present core's action layer.
 
@@ -347,12 +317,8 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the decisions, algorithms
 
 </details>
 
----
-
 <details>
 <summary><b>Auto-updates (Windows)</b></summary>
-
-<br>
 
 Windows builds keep themselves current through GitHub Releases, with no telemetry and no background service.
 
@@ -364,12 +330,8 @@ The updater reuses the same `hyper` plus `rustls` HTTP client as the rest of Mod
 
 </details>
 
----
-
 <details>
 <summary><b>Building and contributing</b></summary>
-
-<br>
 
 The hard requirement, enforced in CI on Linux, Windows, and macOS: the workspace must build clean, tests must pass, and `clippy -D warnings` plus `cargo-deny` must be green.
 
@@ -408,12 +370,8 @@ Most games need only a declarative definition. Drop a `game.toml` at `<config>/g
 
 </details>
 
----
-
 <details>
 <summary><b>License</b></summary>
-
-<br>
 
 Modrix is released under the **GNU General Public License v2.0 only** (`GPL-2.0-only`).
 
