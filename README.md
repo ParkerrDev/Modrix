@@ -1,11 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
+
 # Modrix
 
-Switch mods, check conflicts, and deploy a profile on Linux, Windows or macOS. In this demo, I replace Blue skies with Golden hour and keep Trail map enabled. Modrix deploys two files to a test folder.
+Manage mods, check conflicts and switch profiles on Linux, Windows and macOS.
 
-![Modrix switches two local mods and reports two files deployed](docs/demo.webp)
+[Download the Windows installer](https://github.com/ParkerrDev/Modrix/releases/latest)
 
-[Download the Windows installer](https://github.com/ParkerrDev/Modrix/releases/latest) · [Full screenshot](https://github.com/user-attachments/assets/1b86a463-84be-45f3-966d-677f7f5fc6ea)
+![Modrix desktop and mod profiles](https://github.com/user-attachments/assets/1b86a463-84be-45f3-966d-677f7f5fc6ea)
+
+<details>
+<summary><b>Build from source</b></summary>
 
 Modrix is an open source alternative to [Vortex](https://www.nexusmods.com/about/vortex/). The desktop app, terminal interface and CLI share one deployment engine. It backs up originals and checks for manual changes when you remove a mod. The browser extension hands downloads to Modrix without a Nexus API key.
 
@@ -18,6 +22,8 @@ cargo install --git https://github.com/ParkerrDev/Modrix --locked modrix-gui mod
 > Modrix uses the GPL-2.0-only license and sends no telemetry.
 > 86 games ship built-in (ported from Vortex) - Bethesda/Gamebryo, Unity (BepInEx/UMM), and many more. Further games install from the community registry.
 > Windows builds update themselves through GitHub Releases.
+
+</details>
 
 <details>
 <summary><b>How it works</b></summary>
@@ -380,3 +386,5 @@ You are free to use, modify, and distribute it under the terms of the GPLv2. Dep
 See [`LICENSE`](LICENSE) for the full text.
 
 </details>
+
+[Modrix wordmark](branding/dist/modrix-wordmark-transparent.svg)
